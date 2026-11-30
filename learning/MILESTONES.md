@@ -32,7 +32,7 @@ Three unknown states arrive one at a time. The order of their product contains a
 
 **Question.** Why does permuting the three registers reveal a trace of their product?
 
-**Understanding target.** Track the basis action $`V|a,b,c\rangle=|b,c,a\rangle`$ inside the trace. The basis sum contracts the matrices around a cycle and yields $`\operatorname{Tr}(\rho_A\rho_B\rho_C)`$. Reversing the cycle gives its conjugate.
+**Understanding target.** Track the basis action $`V|a,b,c\rangle=|b,c,a\rangle`$ inside the trace. The basis sum contracts the matrices around a cycle and yields $`\mathrm{Tr}(\rho_A\rho_B\rho_C)`$. Reversing the cycle gives its conjugate.
 
 **Dependencies.** M02, M03. [Model](../science/model.md)
 

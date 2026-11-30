@@ -16,7 +16,7 @@ For each ket use the depolarized template $`\tau=(|\psi\rangle\langle\psi|+I/d)/
 
 Let $`T_\pm`$ denote the resulting average density operators for one round. Each averaged state satisfies $`T_\pm\succeq I/(8d^3)`$ since each template has least eigenvalue at least $`1/(2d)`$. The templates for opposite signs are complex conjugates and so are their averages, by Haar invariance. Thus $`T_+-T_-`$ is Hermitian and purely imaginary.
 
-Here $`V`$ is the cycle in the [model](model.md#cycle-convention), with $`H=(V-V^\dagger)/(2\mathrm{i})`$. Schur–Weyl duality gives that the commutant of $`U^{\otimes 3}`$ is spanned by the six permutation operators. The purely imaginary Hermitian part of this span is the real line through $`H`$. Indeed, one can represent any purely imaginary Hermitian element by taking the imaginary skew part of a complex linear combination of the real permutation matrices. The identity and all transpositions are real symmetric. The two orientations of the 3-cycle are each other's transposes. This argument also applies when $`d=2`$ and the six operators are linearly dependent. As $`\operatorname{Tr}H^2=(d^3-d)/2`$ and $`\operatorname{Tr}[H T_\pm]=\pm h`$, we have
+Here $`V`$ is the cycle in the [model](model.md#cycle-convention), with $`H=(V-V^\dagger)/(2\mathrm{i})`$. Schur–Weyl duality gives that the commutant of $`U^{\otimes 3}`$ is spanned by the six permutation operators. The purely imaginary Hermitian part of this span is the real line through $`H`$. Indeed, one can represent any purely imaginary Hermitian element by taking the imaginary skew part of a complex linear combination of the real permutation matrices. The identity and all transpositions are real symmetric. The two orientations of the 3-cycle are each other's transposes. This argument also applies when $`d=2`$ and the six operators are linearly dependent. As $`\mathrm{Tr}H^2=(d^3-d)/2`$ and $`\mathrm{Tr}[H T_\pm]=\pm h`$, we have
 
 ```math
 T_+-T_-=\frac{4h}{d(d^2-1)}H.
@@ -32,53 +32,53 @@ Fix a receiver's classical history before one triple. Fresh randomness can be in
 M=L(K\otimes I_B),\qquad W=M\otimes I_C,\qquad R=WW^\dagger.
 ```
 
-The last stage is a POVM $`\{E\}`$ on retained memory and $`C`$, chosen according to the earlier outcomes. Completeness gives $`\sum_K K^\dagger K=I_A`$ and $`\sum_L L^\dagger L=I_{r_1}\otimes I_B`$ for each $`K`$. The refined transcript probabilities are $`p_\pm(K,L,E)=\operatorname{Tr}(EWT_\pm W^\dagger)`$. Tracing out an unobserved Kraus label recovers the original probabilities. It is enough to bound the KL divergence of the refined transcript by data processing.
+The last stage is a POVM $`\{E\}`$ on retained memory and $`C`$, chosen according to the earlier outcomes. Completeness gives $`\sum_K K^\dagger K=I_A`$ and $`\sum_L L^\dagger L=I_{r_1}\otimes I_B`$ for each $`K`$. The refined transcript probabilities are $`p_\pm(K,L,E)=\mathrm{Tr}(EWT_\pm W^\dagger)`$. Tracing out an unobserved Kraus label recovers the original probabilities. It is enough to bound the KL divergence of the refined transcript by data processing.
 
-Take $`G=WVW^\dagger`$. For Hermitian $`E`$, $`\operatorname{Tr}(E G^\dagger)`$ is the complex conjugate of $`\operatorname{Tr}(E G)`$. Thus, by the two properties of $`T_\pm`$ above,
+Take $`G=WVW^\dagger`$. For Hermitian $`E`$, $`\mathrm{Tr}(E G^\dagger)`$ is the complex conjugate of $`\mathrm{Tr}(E G)`$. Thus, by the two properties of $`T_\pm`$ above,
 
 ```math
 \begin{aligned}
-p_-&\ge\frac{\operatorname{Tr}(ER)}{8d^3},\\
-|p_+-p_-|&\le \frac{4h}{d(d^2-1)}|\operatorname{Tr}(EG)| .
+p_-&\ge\frac{\mathrm{Tr}(ER)}{8d^3},\\
+|p_+-p_-|&\le \frac{4h}{d(d^2-1)}|\mathrm{Tr}(EG)| .
 \end{aligned}
 ```
 
 Let $`R^+`$ denote the Moore–Penrose inverse. Since the range of $`G`$ is contained in the support of $`R`$, weighted Hilbert–Schmidt Cauchy–Schwarz gives
 
 ```math
-|\operatorname{Tr}(EG)|^2
-=\left|\operatorname{Tr}
+|\mathrm{Tr}(EG)|^2
+=\left|\mathrm{Tr}
    \left[(R^{1/2}E^{1/2})^\dagger (R^+)^{1/2}GE^{1/2}\right]\right|^2
-\le\operatorname{Tr}(ER)\operatorname{Tr}(E G^\dagger R^+ G).
+\le\mathrm{Tr}(ER)\mathrm{Tr}(E G^\dagger R^+ G).
 ```
 
-Terms with $`\operatorname{Tr}(ER)=0`$ have zero probability under both hypotheses and make zero contribution. Therefore
+Terms with $`\mathrm{Tr}(ER)=0`$ have zero probability under both hypotheses and make zero contribution. Therefore
 
 ```math
-\sum_E \frac{|\operatorname{Tr}(EG)|^2}{\operatorname{Tr}(ER)}
-\le \operatorname{Tr}(G^\dagger R^+G).
+\sum_E \frac{|\mathrm{Tr}(EG)|^2}{\mathrm{Tr}(ER)}
+\le \mathrm{Tr}(G^\dagger R^+G).
 ```
 
-Set $`Z=M^\dagger M`$ and $`P=M^\dagger(MM^\dagger)^+M`$. The latter is the orthogonal projector onto the support of $`Z`$. Its rank is at most $`r_2`$. Both $`Z`$ and $`P`$ are supported on $`S\otimes\mathbb C^d`$, where $`S=\operatorname{supp}(K^\dagger K)`$ has dimension at most $`r_1`$. Substituting $`R^+=(MM^\dagger)^+\otimes I_C`$ in the preceding expression gives
+Set $`Z=M^\dagger M`$ and $`P=M^\dagger(MM^\dagger)^+M`$. The latter is the orthogonal projector onto the support of $`Z`$. Its rank is at most $`r_2`$. Both $`Z`$ and $`P`$ are supported on $`S\otimes\mathbb C^d`$, where $`S=\mathrm{supp}(K^\dagger K)`$ has dimension at most $`r_1`$. Substituting $`R^+=(MM^\dagger)^+\otimes I_C`$ in the preceding expression gives
 
 ```math
-\operatorname{Tr}(G^\dagger R^+G)
-=\operatorname{Tr}\big[(Z\otimes I_C)V^\dagger(P\otimes I_C)V\big]
-=\operatorname{Tr}\big[(\operatorname{Tr}_A Z)(\operatorname{Tr}_B P)\big].
+\mathrm{Tr}(G^\dagger R^+G)
+=\mathrm{Tr}\big[(Z\otimes I_C)V^\dagger(P\otimes I_C)V\big]
+=\mathrm{Tr}\big[(\mathrm{Tr}_A Z)(\mathrm{Tr}_B P)\big].
 ```
 
-To see the final equality, $`V^\dagger`$ sends the operator $`P`$ from slots $`(A,B)`$ to $`(B,C)`$, leaving identity on $`A`$. Taking the trace contracts the marginal of $`P`$ on its original first slot with the marginal of $`Z`$ on its second slot. With $`\Pi_S`$ the projector onto $`S`$, positivity, $`\operatorname{rank}P\le r_2`$, and the support condition imply $`\operatorname{Tr}_B P\preceq r_2\Pi_S`$. Consequently,
+To see the final equality, $`V^\dagger`$ sends the operator $`P`$ from slots $`(A,B)`$ to $`(B,C)`$, leaving identity on $`A`$. Taking the trace contracts the marginal of $`P`$ on its original first slot with the marginal of $`Z`$ on its second slot. With $`\Pi_S`$ the projector onto $`S`$, positivity, $`\mathrm{rank}P\le r_2`$, and the support condition imply $`\mathrm{Tr}_B P\preceq r_2\Pi_S`$. Consequently,
 
 ```math
-\operatorname{Tr}(G^\dagger R^+G)
-\le r_2\operatorname{Tr}\big[Z(I_A\otimes\Pi_S)\big].
+\mathrm{Tr}(G^\dagger R^+G)
+\le r_2\mathrm{Tr}\big[Z(I_A\otimes\Pi_S)\big].
 ```
 
 At fixed $`K`$, completeness of the second instrument gives $`\sum_L Z=K^\dagger K\otimes I_B`$. Summing the inequality over $`L`$ and then over $`K`$ gives
 
 ```math
-\sum_{K,L}\operatorname{Tr}(G^\dagger R^+G)
-\le r_2\sum_K\operatorname{Tr}(K^\dagger K)\dim S
+\sum_{K,L}\mathrm{Tr}(G^\dagger R^+G)
+\le r_2\sum_K\mathrm{Tr}(K^\dagger K)\dim S
 \le r_1r_2d .
 ```
 

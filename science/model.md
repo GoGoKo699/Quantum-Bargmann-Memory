@@ -7,7 +7,7 @@ An experiment receives three unknown quantum states in succession. It estimates 
 Let $`n\ge 1`$ and $`d=2^n`$. Round $`i`$ supplies one register each for $`A_i,B_i,C_i`$, in that order. Each register holds $`n`$ qubits. The source prepares the three registers in the product state $`\rho_{i,A}\otimes\rho_{i,B}\otimes\rho_{i,C}`$. There is an unknown common value
 
 ```math
-\theta=\operatorname{Im}\operatorname{Tr}(\rho_{i,A}\rho_{i,B}\rho_{i,C})
+\theta=\mathrm{Im}\mathrm{Tr}(\rho_{i,A}\rho_{i,B}\rho_{i,C})
 ```
 
 for every round. The density operators can vary across rounds. For example, applying a fresh hidden common unitary to all three density operators in each round preserves $`\theta`$. The source may use independent private preparation choices for the rounds, provided every realized triple has the common invariant. The receiver gets the registers and their order. State descriptions, setting labels, and preparation circuits are unavailable.
@@ -21,10 +21,10 @@ There is a reset after $`C_i`$ and before $`A_{i+1}`$. Only classical informatio
 Define $`V|a,b,c\rangle=|b,c,a\rangle`$ and $`H=(V-V^\dagger)/(2\mathrm{i})`$ in the ordered register basis. Then
 
 ```math
-\operatorname{Tr}\bigl[V(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]
-=\operatorname{Tr}(\rho_A\rho_B\rho_C),
+\mathrm{Tr}\bigl[V(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]
+=\mathrm{Tr}(\rho_A\rho_B\rho_C),
 \qquad
-\operatorname{Tr}\bigl[H(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]=\theta.
+\mathrm{Tr}\bigl[H(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]=\theta.
 ```
 
 A control prepared in $`|+\rangle`$, controlling $`V`$ on its $`|1\rangle`$ branch and measured in $`Y`$, has expectation $`\theta`$. Reversing the control's cycle reverses the sign of this readout.

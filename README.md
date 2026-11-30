@@ -2,7 +2,7 @@
 
 **How many ordered triples of quantum states does a processor need to measure their relative orientation when its coherent memory changes between arrivals?**
 
-For three density operators on $`n`$ qubits, the signed quantity $`\theta=\operatorname{Im}\operatorname{Tr}(\rho_A\rho_B\rho_C)`$ is invariant under a common unitary change of basis. Reversing the order conjugates the trace and flips the sign of $`\theta`$. The order can therefore reveal information that the three pairwise overlaps miss.
+For three density operators on $`n`$ qubits, the signed quantity $`\theta=\mathrm{Im}\mathrm{Tr}(\rho_A\rho_B\rho_C)`$ is invariant under a common unitary change of basis. Reversing the order conjugates the trace and flips the sign of $`\theta`$. The order can therefore reveal information that the three pairwise overlaps miss.
 
 ## The sample–memory tradeoff
 

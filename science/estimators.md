@@ -1,6 +1,6 @@
 # Estimators for two memory cuts
 
-An ordered triple $`\rho,\sigma,\tau`$ arrives one register at a time, each on $`n\ge1`$ qubits. Write $`d=2^n`$ and $`r_i=2^{k_i}`$, where $`0\le k_i\le n`$. After processing the first and second slots, at most $`k_1`$ and $`k_2`$ qubits, respectively, may remain coherent. The circuit may retain classical outcomes and use fresh local work qubits during any slot. It resets all coherent workspace at the end of the triple. Each triple is a product input and the target $`\theta=\operatorname{Im}\operatorname{Tr}(\rho\sigma\tau)`$ is common to all triples. The states may change between triples. Take $`0<\varepsilon\le1/64`$ and $`0<\delta\le1/3`$.
+An ordered triple $`\rho,\sigma,\tau`$ arrives one register at a time, each on $`n\ge1`$ qubits. Write $`d=2^n`$ and $`r_i=2^{k_i}`$, where $`0\le k_i\le n`$. After processing the first and second slots, at most $`k_1`$ and $`k_2`$ qubits, respectively, may remain coherent. The circuit may retain classical outcomes and use fresh local work qubits during any slot. It resets all coherent workspace at the end of the triple. Each triple is a product input and the target $`\theta=\mathrm{Im}\mathrm{Tr}(\rho\sigma\tau)`$ is common to all triples. The states may change between triples. Take $`0<\varepsilon\le1/64`$ and $`0<\delta\le1/3`$.
 
 For dimension $`h`$, define the left cyclic permutation $`V_h|a,b,c\rangle=|b,c,a\rangle`$ and its two Hermitian components
 
@@ -8,7 +8,7 @@ For dimension $`h`$, define the left cyclic permutation $`V_h|a,b,c\rangle=|b,c,
 R_h=\frac{V_h+V_h^\dagger}{2},\qquad H_h=\frac{V_h-V_h^\dagger}{2i}.
 ```
 
-Then $`\operatorname{Tr}[H_d(\rho\otimes\sigma\otimes\tau)]=\theta`$. A Hadamard test prepares a control in $`|+\rangle`$, applies a register SWAP between slots 1 and 2 controlled on $`|1\rangle`$, discards the first register, and carries the second register and the control into slot 3. It applies another controlled SWAP between the carried register and slot 3. The controlled branch implements $`V_h`$. Measuring $`X`$ on the control gives $`R_h`$ and measuring $`Y`$ gives $`H_h`$. Discarding the retired register after the first SWAP commutes with all later operations.
+Then $`\mathrm{Tr}[H_d(\rho\otimes\sigma\otimes\tau)]=\theta`$. A Hadamard test prepares a control in $`|+\rangle`$, applies a register SWAP between slots 1 and 2 controlled on $`|1\rangle`$, discards the first register, and carries the second register and the control into slot 3. It applies another controlled SWAP between the carried register and slot 3. The controlled branch implements $`V_h`$. Measuring $`X`$ on the control gives $`R_h`$ and measuring $`Y`$ gives $`H_h`$. Discarding the retired register after the first SWAP commutes with all later operations.
 
 ## Common random partition
 
@@ -60,20 +60,20 @@ The small cut retains only the $`p`$ subsystem and its control when $`p>1`$. The
 
 ### Normalization
 
-The block observable is Hermitian and changes sign under transpose in the computational basis. The Clifford twirl of the direct sum of these observables over matching blocks is in the permutation algebra, and it still changes sign under transpose because the equivalent Haar twirl commutes with transpose. The only such direction in the Hermitian permutation algebra for three slots is $`H_d`$. Its coefficient is therefore the Hilbert–Schmidt overlap divided by $`\operatorname{Tr}(H_d^2)`$.
+The block observable is Hermitian and changes sign under transpose in the computational basis. The Clifford twirl of the direct sum of these observables over matching blocks is in the permutation algebra, and it still changes sign under transpose because the equivalent Haar twirl commutes with transpose. The only such direction in the Hermitian permutation algebra for three slots is $`H_d`$. Its coefficient is therefore the Hilbert–Schmidt overlap divided by $`\mathrm{Tr}(H_d^2)`$.
 
-Use $`H_{pq}=H_p\otimes R_q+R_p\otimes H_q`$, $`\operatorname{Tr}(H_pR_p)=0`$, and
+Use $`H_{pq}=H_p\otimes R_q+R_p\otimes H_q`$, $`\mathrm{Tr}(H_pR_p)=0`$, and
 
 ```math
-\operatorname{Tr}(R_p^2)=\frac{p^3+p}{2},\qquad
-\operatorname{Tr}\bigl[D(H_q)^2\bigr]=\frac{q(q-1)}{2},\qquad
-\operatorname{Tr}(H_d^2)=\frac{d(d^2-1)}{2}.
+\mathrm{Tr}(R_p^2)=\frac{p^3+p}{2},\qquad
+\mathrm{Tr}\bigl[D(H_q)^2\bigr]=\frac{q(q-1)}{2},\qquad
+\mathrm{Tr}(H_d^2)=\frac{d(d^2-1)}{2}.
 ```
 
 For the middle identity, each unordered pair $`u<v`$ contributes two singleton choices and a two-dimensional pair subspace on which the eigenvalues are $`\pm1/2`$. The resulting normalization is
 
 ```math
-\gamma_{p,q}=\frac{(d/pq)\operatorname{Tr}(H_{pq}O)}{\operatorname{Tr}(H_d^2)}
+\gamma_{p,q}=\frac{(d/pq)\mathrm{Tr}(H_{pq}O)}{\mathrm{Tr}(H_d^2)}
 =\frac{(p^2+1)(q-1)}{2(d^2-1)}.
 ```
 
@@ -81,7 +81,7 @@ The expectation of the raw score is $`\gamma_{p,q}\theta`$.
 
 ### Variance
 
-The asymmetric score is nonzero only on the matching projection blocks and on the sorted-label subspaces with distinct labels and the singleton equal to one of them. In each matching block the support projector has rank $`2p^3q(q-1)`$. Over all matching blocks it has rank $`2dp^2(q-1)`$. For a positive operator $`T`$, its Haar twirl satisfies $`\|\mathrm{Twirl}(T)\|_\infty\le\operatorname{Tr}(T)/m_d`$, where $`m_d`$ is the smallest nonzero multiplicity space dimension for the irreducible $`S_3`$ blocks, or equivalently the smallest dimension of an appearing irreducible $`U(d)`$ representation in the tensor cube. In each block the twirl is identity on that space tensored with the partial trace divided by the dimension, and the norm of a positive matrix is bounded by its trace. The dimensions are $`d(d+1)(d+2)/6`$, $`d(d^2-1)/3`$, and $`d(d-1)(d-2)/6`$, omitting the last one for $`d=2`$. For $`d=2^n\ge2`$ each nonzero dimension is at least $`d^3/16`$.
+The asymmetric score is nonzero only on the matching projection blocks and on the sorted-label subspaces with distinct labels and the singleton equal to one of them. In each matching block the support projector has rank $`2p^3q(q-1)`$. Over all matching blocks it has rank $`2dp^2(q-1)`$. For a positive operator $`T`$, its Haar twirl satisfies $`\|\mathrm{Twirl}(T)\|_\infty\le\mathrm{Tr}(T)/m_d`$, where $`m_d`$ is the smallest nonzero multiplicity space dimension for the irreducible $`S_3`$ blocks, or equivalently the smallest dimension of an appearing irreducible $`U(d)`$ representation in the tensor cube. In each block the twirl is identity on that space tensored with the partial trace divided by the dimension, and the norm of a positive matrix is bounded by its trace. The dimensions are $`d(d+1)(d+2)/6`$, $`d(d^2-1)/3`$, and $`d(d-1)(d-2)/6`$, omitting the last one for $`d=2`$. For $`d=2^n\ge2`$ each nonzero dimension is at least $`d^3/16`$.
 
 The probability of nonzero score is at most $`32p^2(q-1)/d^2`$. Dividing the raw score, whose absolute value is at most $`1/2`$, by $`\gamma_{p,q}`$ gives $`|W|\le 2d^2/(p^2q)`$ and $`\mathbb E[W^2]\le64d^2/(p^2q)`$.
 

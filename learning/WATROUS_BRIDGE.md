@@ -17,8 +17,8 @@ In the book, a channel describes how a register changes under an operation. Here
 For three registers of dimension $`d`$, let $`V|a,b,c\rangle=|b,c,a\rangle`$ and $`H=(V-V^\dagger)/(2i)`$. A basis contraction gives
 
 ```math
-\operatorname{Tr}\bigl[H(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]
-=\operatorname{Im}\operatorname{Tr}(\rho_A\rho_B\rho_C).
+\mathrm{Tr}\bigl[H(\rho_A\otimes\rho_B\otimes\rho_C)\bigr]
+=\mathrm{Im}\mathrm{Tr}(\rho_A\rho_B\rho_C).
 ```
 
 For example, a qubit in $`|0\rangle`$ has Bloch direction $`Z`$, while $`|+\rangle`$ and $`|+i\rangle`$ point along $`X`$ and $`Y`$. The trace of the product of their density matrices is $`(1+i)/4`$. The three pairwise squared overlaps all equal $`1/2`$. An oriented measurement must therefore retain an aspect of the triple that pairwise comparisons alone miss.
