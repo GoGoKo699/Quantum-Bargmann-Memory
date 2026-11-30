@@ -1,0 +1,31 @@
+# Circuit resources
+
+The inputs are ordered $`n`$-qubit state registers $`\rho,\sigma,\tau`$, supplied by their sources in three designated slots. One round schedules one register from each source. The verifier's circuit takes the states as prepared quantum data and uses no preparation inverses or controlled calls to the sources. The resource bound counts all three registers in each round, including all registers allocated to rejected rounds. If an early rejection signals the source to skip a later preparation, this can only reduce the number prepared.
+
+The two memory caps apply after slots 1 and 2. They include every logical qubit that can carry coherence between slots, including any cyclic-test control. Each round starts with fresh local ancillas or work registers reset from the preceding round. Spatial routing and source preparation depend on the hardware and source interfaces. The gate counts below use an all-to-all Clifford+T gate set.
+
+## Gates in one round
+
+1. Sample one uniform Clifford circuit classically and apply the same circuit to each incoming register. An exact uniform sampler gives circuits with at most $`2n^2+5n`$ Clifford gates in $`O(n^2)`$ classical time. The Clifford third moment equals the Haar third moment, so the construction uses no approximate designs or unitary precision parameter. [Van den Berg](https://arxiv.org/abs/2008.06011), [Zhu](https://arxiv.org/abs/1510.02619), [Webb](https://arxiv.org/abs/1510.02769).
+2. Measure the $`n-\log_2 g`$ block-label qubits in each slot. Use classical comparisons to identify matching labels. All later operations are on the remaining qubits, with the role of each qubit chosen in advance.
+3. In the equal coherent case, apply $`2\log_2 g`$ Fredkin gates in the two successive controlled register SWAPs. Prepare their shared control in $`|+\rangle`$ and measure it in the $`Y`$ basis. In the no-carry case, choose a Pauli-axis permutation classically and measure one Pauli on the surviving qubit in each slot. An $`X`$ measurement uses $`H`$ then $`Z`$ readout. A $`Y`$ measurement uses $`S^\dagger`$, then $`H`$, then $`Z`$ readout.
+4. In the unequal case, the $`p`$ subsystem uses $`2\log_2 p`$ Fredkin gates and one $`X`$ control readout, or no gates when $`p=1`$. The $`q`$ singleton uses $`\log_2 q`$ computational-basis measurements. For the adjacent pair, a reversible comparator computes whether the first register is larger than the second into an orientation bit. Conditional swaps sort the pair. Read out both sorted labels in the computational basis and the orientation bit in the $`Y`$ basis. Classical logic reports the score using the singleton and sorted labels.
+
+One implementation of the comparator precomputes whether higher-order bits match using local ancillas, and toggles the output when the first differing bit has values 1 and 0 respectively. These cases are mutually exclusive. The circuit can form each equality indicator and prefix bit with a constant number of CNOT, Toffoli and single-qubit gates per position, compute the output, then reverse the prefix work. The orientation bit is the only comparator ancilla needed during the controlled register swap. This uses $`O(\log_2 q)`$ gates and temporary clean qubits. It preserves coherence between the ascending and descending branches until the orientation readout.
+
+A Fredkin decomposes into a Toffoli and two CNOTs. Each Toffoli has an exact constant-size Clifford+T implementation. The controlled register swaps and comparator use $`O(\log_2 p+\log_2 q)`$ non-Clifford gates in the unequal case and $`O(\log_2 g)`$ in the equal coherent case. The no-carry estimator uses Clifford gates and Pauli measurements throughout. Retired registers may be discarded or measured and reset before reuse, without including their measurement outcomes in the estimator.
+
+## Memory and total cost
+
+| Circuit | Block dimension | Coherent carryover | Per-round quantum operations after the Cliffords |
+| --- | --- | --- | --- |
+| Equal caps $`k_1=k_2=k\ge2`$ | $`g=2^{k-1}`$ | $`k`$ qubits at each cut, including the control | $`2(k-1)`$ Fredkins, three block-label readouts and one $`Y`$ readout |
+| Equal caps $`k_1=k_2\le1`$ | $`g=2`$ | Zero qubits | Three block-label readouts and three individual Pauli readouts |
+| Unequal caps, $`p=1`$ | $`g=q=r_{\max}`$ | Zero qubits at the smaller cut and $`\log_2 q`$ at the larger cut | Reversible comparator, $`\log_2 q`$ Fredkins, three block-label readouts, singleton and pair readouts |
+| Unequal caps, $`p>1`$ | $`g=pq`$ | $`1+\log_2 p`$ qubits at the smaller cut and $`1+\log_2 p+\log_2 q`$ at the larger cut | Reversible comparator, $`2\log_2 p+\log_2 q`$ Fredkins, three block-label readouts, singleton and pair readouts, one $`X`$ readout |
+
+Block-label, singleton and pair readouts refer to multi-bit computational-basis measurements, with one physical readout per bit. A conservative peak width is the incoming $`n`$-qubit register, at most $`\max(k_1,k_2)`$ carried qubits and $`O(n)`$ local work qubits. In the circuits without the comparator, the only additional local work for the cycle test is its control when first prepared. When the comparator is used, the extra work is $`O(\log_2 q)`$ and is held only in the slot where the second member of the pair arrives.
+
+On all-to-all connectivity, the verifier uses $`O(n^2)`$ elementary gates and $`O(n)`$ single-qubit measurements per round, with at most $`O(n)`$ non-Clifford gates. In the input model of [Estimators for two memory cuts](estimators.md), $`N=O(2^{2n-k_1-k_2}\varepsilon^{-2}\log(1/\delta))`$ rounds consume at most $`3N`$ incoming state registers and $`O(Nn^2)`$ gates. Classical label comparisons handle $`O(n)`$ bits per round in addition to exact Clifford sampling. The raw score is a bounded integer times a fixed factor. An $`O(\log(N+1))`$-bit signed counter suffices to accumulate the sum, and one final scaling gives the estimate.
+
+The full-width cycle identity is from [Oszmaniec, Brod, and Galvão](https://arxiv.org/abs/2109.10006). [Liu, Tura, and Knörzer](https://arxiv.org/html/2606.20238v1) used equal-label random projections for collective reduced-block measurements. The circuit here places a single compressed test across the two temporal cuts and uses the computational-basis dephasing strategy when the caps differ.

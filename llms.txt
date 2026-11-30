@@ -1,0 +1,24 @@
+# Quantum Bargmann Memory
+
+> Estimate Im Tr(ρ_A ρ_B ρ_C) from independent, ordered triples of native quantum states with two coherent carryover budgets and a quantum reset after each triple.
+
+## Start here
+
+- [README](README.md): Main result, circuit intuition and routes.
+- [Scientific account](science/README.md): Connected scientific narrative.
+- [Model and theorem](science/model.md): Exact quantifiers, promises and sample complexity.
+
+## Science and verification
+
+- [Estimators](science/estimators.md): Clifford subspaces, signed cycle, asymmetric pinching and the classical-carryover endpoint.
+- [Converse](science/converse.md): Fresh-frame hypotheses, two-cut rank bound and adaptive likelihood composition.
+- [Resources](science/resources.md): Classical and quantum register accounting, native gates, consumed triples and concentration.
+- [Related work](references/RELATED_WORK.md): Attribution for the cycle test, common random projections and neighboring memory problems.
+- [Verification](verification/README.md): Reproducible finite checks and their scope.
+
+## Learning
+
+- [Milestones](learning/MILESTONES.md): The complete route from ordered traces to the optimal sample bound.
+- [Watrous bridge](learning/WATROUS_BRIDGE.md): Prerequisite concepts and their use in the project.
+
+The optimal sample scale is 2^(2n−k1−k2) times inverse-square accuracy and logarithmic confidence. Treat the two carryover charges as widths across different gaps, and distinguish those charges from transient workspace. The minimax input model admits freshly and independently varied common frames. The measured quantity is the imaginary part of the trace, with no overlap promise.
